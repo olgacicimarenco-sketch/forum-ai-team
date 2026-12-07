@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Форум ИИ для команды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: тёплый разговор тренера с командой; факты со сцены форума, без имён
+   IDEA   стенгазета после форума: цифры крупно, как на чёрно-оранжевых слайдах форума, но собранные заново под экран
+   PICTURE растущая «гора» METR в первом экране: сколько часов ИИ работает сам
+   COLOUR белый и графит, оранжевый #F06A35 как единственный акцент, чёрные полосы в начале и в конце
+   TYPE   Oswald (узкий, как на слайдах форума) + Inter
+   LAYOUT широкие полосы, текст рядом со своим блоком цифр; на телефоне всё в одну колонку */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#3a3633,#e9e5e0);--head:light-dark(#22201e,#f6f2ec);--mute:light-dark(#6f6964,#a9a39c);--panel:light-dark(#f3f1ee,#1c1a19);--line:light-dark(#e2ddd7,#2c2927);--acc:#f06a35;--acc2:light-dark(#c94a18,#ff8a5c);--dark:#131211}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--head);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,48px);font-weight:600;margin-bottom:14px}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:600;margin-bottom:8px}
+p{margin:0 0 12px}
+b{color:var(--head)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;max-width:62ch}
+.src{font-size:13px;color:var(--mute)}
+.dark{background:var(--dark);color:#e2dcd5}
+.dark h1,.dark h2,.dark h3,.dark b{color:#fff}
+.dark .src{color:#a39b93}
+.hero{position:relative;min-height:min(86svh,820px);display:grid;align-items:end;background:var(--dark) url(img/hero.jpg) center 35%/cover;color:#f6f2ec}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,18,17,.15) 0%,rgba(19,18,17,.35) 40%,rgba(19,18,17,.94) 88%)}
+@media(max-width:700px){.hero::before{background:linear-gradient(180deg,rgba(19,18,17,.1) 0%,rgba(19,18,17,.3) 28%,rgba(19,18,17,.8) 50%,rgba(19,18,17,.95) 75%)}}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero .wrap{position:relative;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
+.hero h1{color:#fff;font-size:clamp(40px,7vw,84px);font-weight:700;max-width:13ch}
+.hero .sub{font-size:clamp(17px,1.8vw,21px);max-width:58ch;margin-top:16px;color:#e9e3dc}
+.hero .q{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--acc);font-family:Oswald,sans-serif;font-size:clamp(20px,2.3vw,27px);color:#fff;max-width:36ch;line-height:1.25}
+.climb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:end;height:clamp(250px,32vw,400px);border-bottom:2px solid var(--head);padding-top:48px}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.col b{font-family:Oswald,sans-serif;font-size:clamp(17px,2.3vw,30px);font-weight:600;white-space:nowrap}
+.col i{display:block;background:var(--acc);border-radius:6px 6px 0 0;margin-top:6px;min-height:3px}
+.yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);text-align:center;font-size:14px;color:var(--mute);padding-top:8px}
+.cap{font-size:14px;color:var(--mute);margin-top:12px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav.scroll::-webkit-scrollbar{display:none}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 12px;border-radius:99px;background:var(--panel)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--acc);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;flex-wrap:wrap;justify-content:center}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.two.mid{align-items:center}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.tile{background:var(--panel);border-radius:14px;padding:18px}
+.tile b{display:block;font-family:Oswald,sans-serif;font-size:clamp(34px,4.4vw,52px);line-height:1;color:var(--acc2);font-weight:600;margin-bottom:8px;white-space:nowrap}
+.case .tile b{font-size:clamp(30px,3.2vw,42px)}
+.tile span{font-size:15px;display:block}
+.tile small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.stats{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));margin-top:28px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px}
+.price{background:var(--panel);border-radius:14px;padding:18px}
+.prow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.prow span{font-size:14px;color:var(--mute)}
+.prow i{display:block;height:22px;border-radius:4px;background:var(--acc);min-width:3px}
+.prow b{font-family:Oswald,sans-serif;font-size:24px;white-space:nowrap}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:22px 0}
+@media(max-width:600px){.hist{grid-template-columns:minmax(0,1fr)}}
+.hcard{border-radius:14px;padding:20px;background:var(--bg);border:1px solid var(--line)}
+.hcard.win{background:var(--dark);color:#e9e3dc;border-color:var(--dark)}
+.hcard.win h3{color:#fff}
+.hrow{display:flex;gap:12px;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.hrow span:first-child{flex:none;width:4.2em;font-family:Oswald,sans-serif;font-weight:600;color:var(--acc2)}
+.hcard.win .hrow span:first-child{color:var(--acc)}
+.big{font-family:Oswald,sans-serif;font-size:clamp(24px,3vw,34px);color:var(--head);line-height:1.2;max-width:34ch;margin-top:8px}
+.case{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.who{font-size:14px;color:var(--mute);margin-bottom:6px}
+.ba{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}
+.ba th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ba td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.ba td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ba td.up{font-family:Oswald,sans-serif;font-size:21px;color:var(--acc2);font-weight:600}
+.ba td.was{color:var(--mute)}
+.night{background:var(--dark);color:#e2dcd5;border-radius:16px;padding:clamp(20px,3vw,32px)}
+.night .t{font-family:Oswald,sans-serif;font-size:clamp(64px,10vw,120px);line-height:.9;color:var(--acc);font-weight:700}
+.night p{font-size:17px;margin-top:16px}
+.night .twist{font-family:Oswald,sans-serif;font-size:clamp(26px,3vw,36px);color:#fff;line-height:1.1;margin-top:20px}
+.night .twist span{color:var(--acc);display:block}
+ul.tight{margin:8px 0 12px;padding-left:20px}
+ul.tight li{margin:4px 0}
+.sellers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:480px){.sellers{grid-template-columns:minmax(0,1fr)}}
+.sel{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.sel b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.sel p{margin:0;font-weight:600;color:var(--head);line-height:1.3}
+.sel.ok{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.sel.ok .res{display:inline-block;margin-top:10px;background:var(--acc);color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.budget{display:flex;gap:10px;align-items:center;font-size:15px}
+.budget span{flex:none;background:var(--panel);border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.vs>div{padding:18px}
+.vs>div:last-child{background:var(--dark);color:#e2dcd5}
+.vs h3{font-size:22px}
+.vs>div:last-child h3{color:var(--acc)}
+.vs dl{margin:0}
+.vs dt{font-weight:700;color:var(--head);margin-top:10px;font-size:15px}
+.vs>div:last-child dt{color:#fff}
+.vs dd{margin:2px 0 0;font-size:15px}
+@media(max-width:480px){.vs{grid-template-columns:minmax(0,1fr)}}
+.adv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.adv div{border-radius:12px;padding:14px;background:var(--panel)}
+.adv div.good{background:var(--dark);color:#e2dcd5}
+.adv b{display:block;font-family:Oswald,sans-serif;font-size:28px;line-height:1}
+.adv div.good b{color:var(--acc)}
+.adv span{font-size:14px}
+.ninety{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--dark);color:#e2dcd5;border-radius:16px;padding:clamp(20px,3vw,32px)}
+.ninety b{flex:none;font-family:Oswald,sans-serif;font-size:clamp(80px,9vw,140px);line-height:.85;color:var(--acc);font-weight:700}
+.ninety p{flex:1 1 12em;font-size:17px;margin:0;color:#fff}
+@media(max-width:480px){.ninety{flex-direction:column;align-items:flex-start}}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:18px 0}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cell h3{font-size:21px}
+.judge{border:2px solid var(--acc);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.judge p{font-family:Oswald,sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.08;color:#fff;margin:0}
+.judge p+p{margin-top:12px}
+.judge span{color:var(--acc)}
+.formula{font-family:Oswald,sans-serif;font-size:clamp(24px,3vw,34px);color:#fff;line-height:1.2;margin:20px 0 0}
+.formula em{font-style:normal;color:var(--acc)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:26px}
+.qt{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.qt p{color:#fff;font-size:17px;margin:0}
+.def{background:var(--dark);color:#e2dcd5;border-radius:16px;padding:clamp(20px,3vw,28px);margin-bottom:16px}
+.def small{display:block;font-size:13px;color:#a39b93;margin-bottom:6px}
+.def p{font-size:18px;color:#fff;margin:0 0 14px}
+.def b{display:block;font-family:Oswald,sans-serif;font-size:clamp(24px,2.8vw,32px);line-height:1.1;color:var(--acc);font-weight:600}
+.quotes.onto .qt p{color:var(--head)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:stretch;margin-top:12px}
+.flow>div{background:var(--panel);border-radius:14px;padding:18px}
+.flow>div b{display:block;font-family:Oswald,sans-serif;font-size:36px;line-height:1;color:var(--acc2);margin-bottom:6px}
+.flow>div h3{font-size:21px}
+.flow>div p{font-size:15px;margin:0}
+.flow .to{display:flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-family:Oswald,sans-serif;font-size:26px;font-weight:600}
+.flow .to i{font-style:normal;display:inline-block}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow .to{justify-content:center}.flow .to i{transform:rotate(90deg)}}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin:22px 0 0}
+.step{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--head);border-radius:10px 10px 0 0;padding:12px 8px;font:600 16px/1.2 Oswald,sans-serif;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:56px}
+.step span{font-size:28px;color:var(--acc2)}
+.step[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.step[aria-pressed=true] span{color:#fff}
+.step:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.lvl{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 14px 14px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.step em{font-style:normal}
+@media(max-width:700px){.lvl{grid-template-columns:minmax(0,1fr)}.step{font-size:13px;padding:8px 6px}.step span{font-size:22px}}
+@media(max-width:370px){.step em{display:none}.step{justify-content:flex-end}}
+@media(max-width:400px){.ba{font-size:13px}.ba th,.ba td{padding:8px 4px}.ba td.up{font-size:17px}}
+.lvl .do{background:var(--panel);border-radius:12px;padding:16px}
+.lvl .do small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.lvl .do p{font-family:Oswald,sans-serif;font-size:24px;color:var(--head);line-height:1.2;margin:0}
+.tbl{overflow-x:auto;margin:16px 0}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px;border-bottom:2px solid var(--head)}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:600;color:var(--head)}
+.tbl td:last-child{color:var(--head)}
+.zh-top{background:#111 radial-gradient(60% 90% at 88% 95%,rgba(240,106,53,.55),transparent 70%);color:#e2dcd5;border-radius:18px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(16px,3vw,40px);align-items:center}
+.zh-top h2{color:#fff}
+.zh-top .who{color:#bdb5ad}
+.zh-top p:last-child{margin:0;font-size:17px}
+.zh-top img{width:100%;height:auto;display:block}
+.pill{display:inline-block;background:var(--acc);color:#fff;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:6px;margin-bottom:14px}
+@media(max-width:700px){.zh-top{grid-template-columns:minmax(0,1fr)}.zh-top img{max-width:230px;margin:0 auto}}
+.zh-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px;margin-top:16px}
+.zh-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.zh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.zh-n{flex:none;font:700 13px/1 Inter,sans-serif;background:#111;color:#fff;border-radius:6px;padding:6px 8px}
+.zh-big{flex:none;font-family:Oswald,sans-serif;font-size:clamp(30px,3.2vw,38px);line-height:1;color:var(--acc2);font-weight:600;white-space:nowrap}
+.zh-card h3{font-size:22px;margin-bottom:4px}
+.zh-l{font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.zh-card p{font-size:15px}
+.zh-card .zh-ai{margin:auto 0 0;background:#131211;color:#e9e3dc;border-radius:10px;padding:12px 14px}
+.zh-ai span{display:block;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
+.zh-more{margin-top:32px}
+.zh-calc{margin:0}
+.zh-calc img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.zh-calc figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.zh-table{margin-top:28px}
+.zh-strip{margin:20px 0 0;background:#131211;color:#fff;border-radius:12px;padding:16px 18px;font-size:17px}
+.zh-strip span{display:inline-block;background:var(--acc);color:#fff;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:5px;margin-right:10px;vertical-align:2px}
+.wall{background:var(--panel);border-radius:16px;padding:clamp(20px,3vw,28px)}
+.wall .big{margin:0 0 16px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border-radius:12px;padding:14px 16px}
+.todo input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--acc);cursor:pointer}
+.todo label{cursor:pointer}
+.todo li.done label{opacity:.55;text-decoration:line-through;text-decoration-color:var(--acc)}
+.prompt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.prompt code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:14px/1.4 Inter,sans-serif;overflow-wrap:anywhere;flex:1 1 18em}
+button.copy{appearance:none;border:0;background:var(--acc);color:#fff;font:600 14px Inter,sans-serif;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
+button.copy:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.final h2{font-size:clamp(40px,7vw,80px);font-weight:700;max-width:14ch}
+.final h2 span{color:var(--acc)}
+.final .formula{font-size:clamp(22px,2.6vw,30px)}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.col i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}.col:nth-child(2) i{animation-delay:.15s}.col:nth-child(3) i{animation-delay:.3s}.col:nth-child(4) i{animation-delay:.45s}@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Форум про ИИ в Стамбуле: что важно нам</h1>
+    <p class="sub">5 декабря 2026, форум «Искусственный интеллект: эффект и эффективность». Здесь не пересказ докладов, а то, что стоит увидеть каждому из нас: как быстро всё меняется, что компании уже делают руками ИИ и с чего начать в понедельник.</p>
+    <p class="q">«Будущее не вознаграждает тех, кто его яснее всех видит. Будущее награждает тех, кто делает».</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Разделы">
+  <a href="#speed">Скорость</a><a href="#history">Это уже было</a><a href="#cases">Кто что делает</a><a href="#why">Почему не у всех выходит</a><a href="#ontology">Онтология</a><a href="#human">Человек и ИИ</a><a href="#levels">5 ступеней</a><a href="#sales">Продажи</a><a href="#start">С чего начать</a>
+</nav>
+
+<section class="band" id="speed">
+  <div class="wrap two">
+    <div>
+      <h2>ИИ теперь работает сам не минуты, а сутки</h2>
+      <p class="lead">Исследователи METR меряют, какой длины задачу ИИ доводит до конца без человека. Длина считается по тому, сколько времени эта задача заняла бы у человека.</p>
+      <p>Раньше эта длина удваивалась каждые 7 месяцев. Сейчас каждые 3,6. Со сцены прозвучало: <b>«Ждать и не учиться больше нельзя: за год ожидания он успевает удвоиться три раза»</b>.</p>
+      <p class="src">Для самой новой модели на форуме показали и другой замер: 39 часов (METR, 20.11.2026). Сам METR считает замеры выше 16 часов неточными.</p>
+    </div>
+    <div>
+      <div class="climb" id="climb" role="img" aria-label="Длина задачи, которую ИИ делает сам: 2023 год 5 минут, начало 2025 года 1 час, конец 2025 года 5 часов, ноябрь 2026 года 27 часов"></div>
+      <div class="yrs" id="yrs"></div>
+      <p class="cap">Задачу какой длины ИИ доводит до конца сам, без человека. По данным METR.</p>
+    </div>
+  </div>
+  <div class="wrap tiles stats">
+    <div class="price">
+      <h3>Работа головой дешевеет</h3>
+      <p>Цена за 1 млн токенов у моделей уровня GPT-3.5</p>
+      <div class="prow"><span>ноябрь 2022</span><i style="width:100%"></i><b>$20</b></div>
+      <div class="prow"><span>октябрь 2024</span><i style="width:1%"></i><b>$0,07</b></div>
+      <p class="big" style="font-size:clamp(22px,2.4vw,28px)">Дешевле в 280 раз за два года</p>
+      <p class="src">Stanford HAI, AI Index 2025</p>
+    </div>
+    <div class="tile"><b>86%</b><span>руководителей крупных компаний США уже перестраивают роли и команды под совместную работу людей и ИИ. 84% называют ИИ главным вложением на три года.</span><small>KPMG, октябрь 2026, 400 руководителей</small></div>
+    <div class="tile"><b>3 300</b><span>человек работают в Anthropic против 191 000 в Google, а выручка на сотрудника у Anthropic выше: около 9 млн $ в год против 2,1 млн $.</span><small>Epoch AI, май 2026</small></div>
+    <div class="tile"><b>×256</b><span>выросла память ИИ: с 4 тысяч токенов в 2022 году до 1,05 млн в 2026. Он держит в голове целые папки документов.</span><small>Данные OpenAI</small></div>
+  </div>
+  <div class="wrap">
+    <p class="note">Это не только про угрозу. На открытии форума прозвучало: мировая экономика за 15 лет удвоится, и появится тысяча новых чемпионов. И второе: отказ от ИИ создаёт риск отставания, поэтому его развитие трудно остановить. Это касается и человека, и бизнеса, и государства.</p>
+  </div>
+</section>
+
+<section class="band" id="history" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Это уже было: сайт есть у всех, а выиграли не все</h2>
+    <p class="lead">В 1998 году нобелевский лауреат по экономике сказал про интернет: к 2005 году станет ясно, что его влияние на экономику не больше, чем у факса. Он ошибся. С ИИ такая ошибка обойдётся дороже, потому что он меняет всё быстрее.</p>
+    <div class="hist">
+      <div class="hcard">
+        <h3>Blockbuster сделал сайт</h3>
+        <div class="hrow"><span>2000</span><span>Netflix предлагает купить себя за 50 млн $. Blockbuster смеётся и отказывается</span></div>
+        <div class="hrow"><span>2004</span><span>Пик: 9 000 магазинов видеопроката</span></div>
+        <div class="hrow"><span>2010</span><span>Банкротство. Остался один магазин в городе Бенд</span></div>
+      </div>
+      <div class="hcard win">
+        <h3>Netflix собрал компанию вокруг интернета</h3>
+        <div class="hrow"><span>2007</span><span>Стриминг. Сам видит, что вы досмотрели, и сам решает, что показать дальше</span></div>
+        <div class="hrow"><span>2024</span><span>39 млрд $ выручки за год</span></div>
+        <div class="hrow"><span>сейчас</span><span>Компания, которая учится сама</span></div>
+      </div>
+    </div>
+    <p class="big">Сейчас то же самое: чат с ИИ появился у каждого. Выиграют компании, которые соберут себя вокруг ИИ.</p>
+    <p class="src">Fortune, 14.04.2023; годовой отчёт Netflix за 2024</p>
+  </div>
+</section>
+
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2>Что люди уже делают с ИИ, а не собираются</h2>
+    <p class="lead">Здесь только то, что спикеры показали на сцене, с их цифрами. Кстати, конспекты докладов, на которых основана часть этой страницы, сделал ИИ-агент одного из спикеров: он записал и законспектировал утренние выступления, пока зал обедал.</p>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер С. Д. · DDA Real Estate Turkey, недвижимость в Турции</p>
+        <h3>ИИ-продавец Ирина вместо колл-центра</h3>
+        <table class="ba">
+          <thead><tr><th>Показатель</th><th class="n">Было</th><th class="n">Стало</th></tr></thead>
+          <tbody>
+            <tr><td>Заявка → встреча</td><td class="n was">0,8%</td><td class="n up">35%</td></tr>
+            <tr><td>Сделки</td><td class="n was">49</td><td class="n up">116</td></tr>
+            <tr><td>Время ответа</td><td class="n was">от 15 мин</td><td class="n up">5 сек</td></tr>
+            <tr><td>Колл-центр в месяц</td><td class="n was">1 300 000 ₽</td><td class="n up">120 000 ₽</td></tr>
+            <tr><td>Операторы</td><td class="n was">12</td><td class="n up">1</td></tr>
+          </tbody>
+        </table>
+        <p>Раньше ответа ждали от 15 минут до нескольких часов. Сделок стало больше на 136%. Ирина работает 24/7 в Instagram, Telegram, WhatsApp, на Avito, сайте и в рекламе. Сначала основатель учил её сам, потом они учились вместе на разборах переписок, теперь она анализирует переписки и улучшает ответы сама. Его вывод: <b>скорость важнее совершенства</b>.</p>
+      </div>
+      <div class="night">
+        <div class="t">03:17</div>
+        <p>Клиент написал ночью. Ирина проконсультировала его по району, ценам и гражданству и записала на встречу. Через 7 недель он купил квартиру в Стамбуле за $275 000.</p>
+        <p class="twist">Ему ответила Ирина<span>Она не человек</span></p>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер И. К. · Teamly, сервис для создания офисов ИИ-агентов</p>
+        <h3>Офис из 13 отделов и 23 агентов</h3>
+        <p>У него есть отделы времени, гипотез, связи, бухгалтерии и юристов, разработки и контента. Отдел рилсов состоит из трёх агентов: радар трендов, сценарист и монтажёр.</p>
+        <p>Его мысль: когда агент встроен в процесс и выполняет показатели, это уже ИИ-сотрудник, и слово «агенты» уйдёт на второй план.</p>
+      </div>
+      <div>
+        <p class="src" style="margin-bottom:8px">Отдел рилсов, журналы агентов 16–28 ноября 2026</p>
+        <div class="tiles">
+          <div class="tile"><b>×96</b><span>формат, который нашёл радар</span><small>1,14 млн просмотров у референса</small></div>
+          <div class="tile"><b>4</b><span>рилса за день у монтажёра</span><small>голос на все четыре за $0,37</small></div>
+          <div class="tile"><b>25 мин</b><span>на текст у сценариста</span><small>проверка на копипаст чистая</small></div>
+          <div class="tile"><b>$0,75</b><span>за 7 запусков радара</span><small>16–28 ноября</small></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер К. А. · бренд-продюсер и блогер</p>
+        <h3>«У меня уже работает»</h3>
+        <ul class="tight">
+          <li>ИИ-агент-управляющий: модерирует команду в чатах, составляет отчёты, пишет сообщения и регламенты, делает конспекты всех звонков</li>
+          <li>Контент-команда из 5 агентов: стратег, сценарист, копирайтер, дизайнер, маркетолог</li>
+          <li>Threads на автопилоте: все посты пишет ИИ</li>
+          <li>ВКонтакте ведут нейросети</li>
+          <li>Свои продукты без программистов: CRM, платформа для учеников, сайты</li>
+        </ul>
+        <p>Нейросети сэкономили ему несколько миллионов рублей: на разработке, зарплатах, ведении блога, сайтах и новых сотрудниках. <b>«А самое главное — время»</b>: на семью, путешествия и стратегию.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile"><b>10M+</b><span>просмотров в Threads, где все посты пишет ИИ</span></div>
+        <div class="tile"><b>30M+</b><span>просмотров за месяц во ВКонтакте</span></div>
+        <div class="tile"><b>10+</b><span>сайтов за полгода без программистов</span></div>
+        <div class="tile"><b>5</b><span>агентов в контент-команде</span></div>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер К. Г. · Vertex, креативное агентство: 25 млрд органических просмотров, 1 200+ проектов</p>
+        <h3>Кампания на Неделе моды в Нью-Йорке, сделанная полностью на ИИ</h3>
+        <p>Для бренда Savage X Fenty сделали кампанию полностью на ИИ, без перекрытия улиц Нью-Йорка в главные дни Недели моды. Люди пересылали её друг другу с вопросом «Is it real or not?».</p>
+        <p>Для тех, кто делает контент, два правила оттуда же. Хук не 3 секунды и не 1, а 0,3: за это время мозг решает, смотреть или листать, и это проверено на 1 200+ проектах. И ещё одно: кто больше стреляет, тот чаще попадает.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile"><b>15M</b><span>просмотров в аккаунте бренда</span></div>
+        <div class="tile"><b>200M</b><span>в пабликах и СМИ</span></div>
+        <div class="tile"><b>+29%</b><span>продаж за выходные</span></div>
+        <div class="tile"><b>0,3 с</b><span>на хук: столько мозгу нужно, чтобы решить, смотреть ли</span></div>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер А. З. · математик, основатель ИИ-сообщества и соцсети Swois</p>
+        <h3>Сервис за один вечер, проданный через неделю</h3>
+        <p>Он загрузил «Войну и мир» в ChatGPT, достал описания героев и визуализировал их. Сервис для всех книг собрал с 9 вечера до часу ночи, с кучей ошибок. Записал видео на фронтальную камеру и лёг спать. Утром у видео было 250 000 просмотров. Через неделю сервис купили за 1 млн рублей.</p>
+        <p>Второй его сервис он сделал против своей же расфокусировки: надиктовываешь всё, о чём думаешь, и получаешь карту, где самая большая планета — то, о чём говоришь больше всего. Там 140 000 пользователей. Урок: <b>не стесняйтесь первой версии</b>.</p>
+      </div>
+      <div>
+        <p class="who">Спикер Д. Х. · ИИ-агентство Clockwork Agency</p>
+        <h3>«Цифровые топы» рядом с руководителем</h3>
+        <p>Креативный директор, стратегический директор, ИИ-РОП и личный советник: у каждого своя роль, знания и задачи. Пример со сцены: руководитель хотел подписать договор с оплатой 30% аванса и 70% после приёмки. Своих денег у него 4 млн ₽. Советник посчитал, сколько понадобится в один момент:</p>
+        <div class="adv">
+          <div><b>30 / 70</b><span>нужно 6 млн ₽, не хватает 2 млн ₽</span></div>
+          <div class="good"><b>30 / 30 / 40</b><span>нужно 2,4 млн ₽, остаётся запас 800 тыс. ₽</span></div>
+        </div>
+        <p class="src">«Советник не решает за вас — он делает ваше решение сильнее».</p>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер С. С. · внедряет ИИ-агентов у корпоративных клиентов</p>
+        <h3>Скоро покупать будут агенты, а не люди</h3>
+        <p>Агент клиента пришёл к трём продавцам. Первые двое даже не узнали, что потеряли клиента. Это демо Stripe и AWS на Stripe Sessions 2026.</p>
+        <p>Таких новостей всё больше: агент договорился с агентом о поставке 100 тонн реагента (ФосАгро), агенты Microsoft и BNY договорились о цене сделки с гособлигациями США. В обоих случаях итог одобрили люди.</p>
+        <p>И ещё со сцены: ChatGPT и Claude уже приводят клиентов, и конверсия из них выше, чем из SEO.</p>
+      </div>
+      <div>
+        <div class="budget">Агент покупателя <span>бюджет $2</span></div>
+        <div class="sellers">
+          <div class="sel"><b>Продавец 1</b><p>Закрыт для агентов</p></div>
+          <div class="sel"><b>Продавец 2</b><p>Не принимает оплату от агента</p></div>
+          <div class="sel ok"><b>Продавец 3</b><p>Готов к агентам</p><span class="res">3 сек · $0,12</span></div>
+        </div>
+        <p class="note">Нет представителя 24/7? Агент клиента, скорее всего, уйдёт к тому, у кого он есть.</p>
+      </div>
+    </article>
+
+    <article class="case two">
+      <div>
+        <p class="who">Спикер Р. Г. · маркетинговое агентство Smart Performance</p>
+        <h3>Маркетинг крупной компании стал доступен маленькой</h3>
+        <p>Направления работы те же, но часть операций выполняет ИИ под контролем. По словам спикера, один маркетолог с многофункциональным агентом закрывает объём двух-четырёх человек.</p>
+        <p>Комплексный маркетинг становится <b>дешевле</b> (меньше ручных операций), <b>быстрее</b> (короче циклы гипотез) и <b>масштабнее</b> (больше каналов и касаний).</p>
+      </div>
+      <div class="vs">
+        <div>
+          <h3>До ИИ</h3>
+          <dl><dt>Команда</dt><dd>Маркетолог, аналитик, SMM, дизайнер, таргетолог, SEO, CRM и подрядчики</dd>
+          <dt>Ресурсы</dt><dd>ФОТ, агентства, производство, согласования, управление проектами</dd></dl>
+        </div>
+        <div>
+          <h3>Сейчас</h3>
+          <dl><dt>Команда + ИИ</dt><dd>Маркетолог, профильные специалисты, ИИ-агенты, генераторы, интеграции</dd>
+          <dt>Ресурсы</dt><dd>Труд команды, модели, данные компании, интеграции, проверка качества</dd></dl>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="why" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2>Почему у большинства пока не получается</h2>
+      <p class="lead">Честная часть форума. Только 5% пилотов ИИ приносят реальные деньги. Причины назвали прямо.</p>
+      <div class="grid4">
+        <div class="cell"><h3>Нет данных</h3><p>90% внедрений ИИ не дают результата из-за того, что компания не готова с точки зрения данных. Информация разрозненна, устарела или живёт только в головах.</p></div>
+        <div class="cell"><h3>Автоматизируют фантазию</h3><p>98% агентов бесполезны: они автоматизируют представление о процессе, а реальный процесс идёт иначе.</p></div>
+        <div class="cell"><h3>Нет владельца</h3><p>Нет ясной задачи, владельца процесса и критериев результата.</p></div>
+        <div class="cell"><h3>Не тот инструмент</h3><p>Нет связанной цифровой среды и доступа к системам, а выбранное решение не подходит под задачу.</p></div>
+      </div>
+      <p class="src">MIT NANDA, The GenAI Divide: State of AI in Business 2025; RAND, 2024</p>
+    </div>
+    <div>
+      <div class="ninety"><b>95%</b><p>организаций, по оценке отчёта MIT NANDA, не получили измеримой отдачи от генеративного ИИ</p></div>
+      <p class="big">Значит, главное не подписка на нейросеть, а знание того, как наша работа идёт на самом деле.</p>
+      <p>Это знание есть только у нас. Как его передать ИИ, рассказали в докладе про онтологию.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ontology">
+  <div class="wrap">
+    <p class="who">Спикер И. К. · Teamly, сервис для создания офисов ИИ-агентов</p>
+    <h2>Онтология: перенести в ИИ реальность, а не фантазию</h2>
+    <p class="lead">Технологии больше не ограничивают: у агентов есть знания, среда работы и коннекторы, автоматизацию может собрать любой. Ограничение одно: онтология, то есть умение описать машине работу такой, какая она есть на самом деле.</p>
+    <div class="two">
+      <div>
+        <div class="def">
+          <small>Онтология в IT</small>
+          <p>Формальное описание понятий некоторой области и связей между ними, понятное машине</p>
+          <b>Проще: перенести реальность в агента</b>
+        </div>
+        <p>Для бизнеса это описание того, кто мы, что продаём и кому, как работаем, какими ресурсами обладаем и к каким целям идём. Без такого описания ИИ остаётся универсальным помощником, которому каждый раз заново объясняют особенности бизнеса.</p>
+      </div>
+      <div>
+        <div class="vs">
+          <div>
+            <h3>Обычный агент</h3>
+            <dl><dt>Знает</dt><dd>Общие инструкции</dd><dt>Делает</dt><dd>Как принято вообще</dd></dl>
+          </div>
+          <div>
+            <h3>Онтологический</h3>
+            <dl><dt>Знает</dt><dd>Онтологию: как устроена ваша работа</dd><dt>Делает</dt><dd>Как на самом деле делается у вас</dd></dl>
+          </div>
+        </div>
+        <p class="src" style="margin-top:8px">Модель и интеграции у обоих одинаковые. Разница только в том, что агент знает о вашей работе.</p>
+      </div>
+    </div>
+    <div class="quotes onto">
+      <div class="qt"><p>«98% агентов, которые создаёт человечество, бесполезны: они теоретические, не онтологичные».</p></div>
+      <div class="qt"><p>«Предприниматель плохо отличает своё представление о процессе от того, как процесс идёт на самом деле. Мы оптимизируем свои вымыслы о бизнесе».</p></div>
+      <div class="qt"><p>«Приходите к бухгалтеру и фиксируйте на камеру, как она работает. Я ни разу не видел предпринимателя, который так делал».</p></div>
+    </div>
+    <h3 style="margin-top:32px">Где брать реальное знание</h3>
+    <div class="flow">
+      <div><b>1</b><h3>Живой опыт</h3><p>Прежде чем автоматизировать процесс, снимите на камеру три последних раза, когда его делали, от начала до конца.</p></div>
+      <div><b>2</b><h3>Живые люди</h3><p>Вовлеките в создание системы сотрудника, который делает работу руками. Инструмент делайте там, где он уже работает, например в WhatsApp.</p></div>
+      <div><b>3</b><h3>Работа агента в поле</h3><p>То, что агент узнаёт в реальной работе, тоже пополняет онтологию.</p></div>
+      <div class="to"><i aria-hidden="true">→</i> <span>Онтология</span></div>
+    </div>
+    <p class="note">И главное для руководителя: сотрудники не внедряют автоматизацию, если сам собственник не погрузился в то, как они работают на самом деле. «Серьёзных ограничений для автоматизации нет, кроме нас самих».</p>
+  </div>
+</section>
+
+<section class="band dark" id="human">
+  <div class="wrap two">
+    <div>
+      <h2>ИИ умножает человека. Ноль на ИИ остаётся нулём</h2>
+      <p>Любую работу можно разделить на две части: суждение и исполнение. Спикер вспоминал детство: каждое утро у него были две задачи — какой дорогой пойти в школу и куда поставить ногу. ИИ проходит дорогу в тысячу раз быстрее и дешевле, но какую дорогу выбрать, решает человек.</p>
+      <p>У него около 300 проектов, где бизнес-модель придумывал ИИ. Не сработал ни один. Сработали 5 проектов, построенных на его собственных болях и опыте. Ваши слабости, провалы и опыт тоже часть суждения, и когда ИИ спорит с опытом, выбирайте опыт.</p>
+    </div>
+    <div>
+      <div class="judge">
+        <p>Суждение <span>за человеком</span></p>
+        <p>Исполнение <span>за ИИ</span></p>
+      </div>
+      <p class="formula">ваше мышление <em>×</em> ИИ<br>0 <em>×</em> любая нейросеть = 0</p>
+    </div>
+  </div>
+  <div class="wrap quotes">
+    <div class="qt"><p>«Каким бы мощным ни был ИИ, решение всегда принимает человек».</p></div>
+    <div class="qt"><p>«ИИ не несёт ответственности за вашу работу. Нужно, чтобы всегда был понятный человек, который отвечает за результат».</p></div>
+    <div class="qt"><p>Ещё в 1954 году классик менеджмента писал: «Потребуется гораздо больше людей, умеющих управлять». Теперь людьми и агентами.</p></div>
+    <div class="qt"><p>«Люди для людей, а для остального есть технологии».</p></div>
+  </div>
+</section>
+
+<section class="band" id="levels">
+  <div class="wrap">
+    <h2>Пять ступеней. Перепрыгнуть нельзя</h2>
+    <p class="lead">На форуме показали путь компании к ИИ: от чата у каждого до компании, которая учится сама. Как с поясами в карате: чёрный не дают без жёлтого. Агенты без общей памяти отвечают наугад. Нажмите на ступень и посмотрите, что на ней происходит и какой шаг следующий.</p>
+    <div class="ladder" id="ladder" role="group" aria-label="Уровни ИИ-нативной компании"></div>
+    <div class="lvl" id="lvl" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band zh" id="sales">
+  <div class="wrap">
+    <div class="zh-top">
+      <div>
+        <span class="pill">Продажи и маркетинг</span>
+        <h2>Где продажи и маркетинг теряют деньги</h2>
+        <p class="who">Спикер А. Ж. · A-Players, бывший коммерческий директор Skypro: за 15 месяцев вывел выручку с нуля до нескольких миллиардов рублей</p>
+        <p>Всё, что он показывал на сцене, собрано с ИИ. Здесь пять его сильных мыслей: что обычно идёт не так, что можно делать иначе и чем помогает ИИ.</p>
+      </div>
+      <img src="img/sales-man.png" alt="Персонаж из презентации спикера: продавец с телефоном у дырявой воронки, из которой сыплются монеты" width="440" height="444" loading="lazy">
+    </div>
+
+    <div class="zh-list">
+      <article class="zh-card">
+        <div class="zh-head"><span class="zh-n">01</span><b class="zh-big">2% → 5%</b></div>
+        <h3>Трафик не окупается не из-за рекламы</h3>
+        <p class="zh-l">Где теряем</p>
+        <p>Условный пример со сцены: две компании в одной нише, у каждой бюджет 1 млн ₽ и 1 000 лидов. У одной в оплату доходят 2%, и реклама не окупилась. У другой 5%, и выручка в 2,5 раза больше. Каналы и бюджет одинаковые, разница в том, что происходит с лидом после клика.</p>
+        <p class="zh-l">Как иначе</p>
+        <p>Вопрос «почему у нас не работает» почти всегда решается внутри компании: в контенте и в работе с лидом. Реклама занимает только 3 этапа из 8. Раньше рынок прощал медленный ответ и одну очередь для всех, сейчас каждый такой пробел съедает окупаемость.</p>
+        <p class="zh-ai"><span>Где здесь ИИ</span>Читает отчёты рекламных кабинетов, звонки и переписки и показывает, на каком этапе пробоина и что докрутить первым.</p>
+      </article>
+
+      <article class="zh-card">
+        <div class="zh-head"><span class="zh-n">02</span><b class="zh-big">12%</b></div>
+        <h3>«Клиент не готов» часто значит «плохо провели звонок»</h3>
+        <p class="zh-l">Где теряем</p>
+        <p>Менеджер пишет в CRM «не готов», «дорого», «подумает». На перезвоне выясняется другое: клиент не понял, чем тариф отличается от дешёвого, ему не показали, как покупка окупится, он ждал КП, а оно не пришло. В переписках то же: ответ через 3,5 часа, цена до ценности и ни одного вопроса о задаче клиента. Примеры со сцены условные.</p>
+        <p class="zh-l">Как иначе</p>
+        <p>Прежде чем менять рекламу, послушать звонки и прочитать переписки: «как бы банально ни звучало, большая часть проблем находится там». Когда отказы начали оцифровывать, 12% сделок, ушедших в отказ, спасали повторным звонком руководителя.</p>
+        <p class="zh-ai"><span>Где здесь ИИ</span>Слушает 100% звонков и ставит оценки. Раньше отдел контроля качества успевал прослушать 5–10%.</p>
+      </article>
+
+      <article class="zh-card">
+        <div class="zh-head"><span class="zh-n">03</span><b class="zh-big">50%</b></div>
+        <h3>Половина денег у тех, кто не дошёл с первого раза</h3>
+        <p class="zh-l">Где теряем</p>
+        <p>В практике спикера половина выручки пришла от клиентов, которые дошли до встречи со 2-й по 10-ю попытку. «Клиента могут назначить девять раз, на десятый он приходит и покупает». А часто тот, кто не купил сразу, просто закрыт как отказ.</p>
+        <p class="zh-l">Как иначе</p>
+        <p>Возвращаться к клиенту с новым аргументом: повторное напоминание без него не работает. И возвращает не тот, кто слил сделку: в 80% случаев он сольёт её и второй раз. По опыту спикера, отдельная работа с такими клиентами ни разу не дала меньше 10–15% к месячной выручке.</p>
+        <p class="zh-ai"><span>Где здесь ИИ</span>Подключается к CRM и календарю встреч: видно, кто не дошёл, с какой попытки и кому никто не позвонил второй раз. Утром у менеджера список, кого вернуть на встречу.</p>
+      </article>
+
+      <article class="zh-card">
+        <div class="zh-head"><span class="zh-n">04</span><b class="zh-big">×3</b></div>
+        <h3>Один продукт, один поток лидов, а чек в 3 раза разный</h3>
+        <p class="zh-l">Где теряем</p>
+        <p>Разница в среднем чеке между менеджерами в 3 раза на одном продукте и одном потоке говорит об отсутствии операционного управления. Дорогой тариф часто не предлагают совсем: страх отказа, страх не выполнить план, неуверенность в ценности. А сильные фразы, которые компания выстрадала годами, в звонках не звучат.</p>
+        <p class="zh-l">Как иначе</p>
+        <p>Сначала подтянуть слабых до середины, потом думать про новый тариф. В опыте спикера в EdTech доля звонков, которые начинаются с самого дорогого тарифа, выросла с 5% до 95% за две недели ежедневного контроля. Средний чек почти удвоился на том же трафике, конверсия не упала.</p>
+        <p class="zh-ai"><span>Где здесь ИИ</span>Слушает звонки лучшего и слабого продавца и находит фразы, которые дают разницу в чеке.</p>
+      </article>
+
+      <article class="zh-card">
+        <div class="zh-head"><span class="zh-n">05</span><b class="zh-big">−¾ сделок</b></div>
+        <h3>Новое без подготовки команды не работает</h3>
+        <p class="zh-l">Где теряем</p>
+        <p>Кейс со сцены: компания подняла цену на 42% на волне разговоров в отраслевом клубе, без теста и без новых скриптов. За 4 месяца сделок стало 25 вместо 90–100 в месяц, РОП ушёл, часть менеджеров уволилась. С новым оффером так же: без обучения продавцов он теряет большую часть силы.</p>
+        <p class="zh-l">Как иначе</p>
+        <p>Готовить команду до старта: обучение, проверка знаний, ролевки. Ориентир: 3 ролевки с каждым менеджером в неделю. На практике почти ни один РОП их не проводит, а если проводит, то часто плохо: учить тоже надо уметь.</p>
+        <p class="zh-ai"><span>Где здесь ИИ</span>ИИ-РОП проводит ролевки с каждым продавцом каждую неделю: играет клиента с его болями и возражениями и разбирает ошибки. Финальную аттестацию принимает живой РОП.</p>
+      </article>
+    </div>
+
+    <div class="two mid zh-more">
+      <div>
+        <h3>Мы плохо продаём или нам дают плохие лиды?</h3>
+        <p>Вечный спор маркетинга и продаж решается цифрами. Так выглядит экран калькулятора спикера: план и факт превращаются в вердикт, сколько денег недобрано из-за продаж, а сколько из-за качества лидов. В этом примере мяч на стороне продаж, и покупать больше лидов бессмысленно, пока не починили закрытие.</p>
+        <p>Раньше такой разбор делал аналитик в Excel раз в квартал.</p>
+      </div>
+      <figure class="zh-calc">
+        <a href="img/sales-calc.jpg" target="_blank" rel="noopener"><img src="img/sales-calc.jpg" alt="Экран калькулятора: мяч на стороне продаж, 66% просадки из-за закрытия сделок, 20% из-за качества лидов, недобор 3 100 500 ₽" width="1400" height="1052" loading="lazy"></a>
+        <figcaption>Экран из презентации спикера, данные условные. Нажмите, чтобы открыть крупно.</figcaption>
+      </figure>
+    </div>
+
+    <div class="zh-table">
+      <h3>Раньше за это платили сотни тысяч и миллионы. Сейчас это собирают сами</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Задача</th><th>Как было</th><th>Как сейчас</th></tr></thead>
+          <tbody>
+            <tr><td>Сквозная аналитика</td><td>Подрядчик, месяцы, сотни тысяч и миллионы</td><td>CRM, выгрузка и ИИ: дашборд за вечер</td></tr>
+            <tr><td>Факторный анализ</td><td>Аналитик в Excel раз в квартал</td><td>Калькулятор: вбили план и факт, получили вердикт</td></tr>
+            <tr><td>Контроль качества</td><td>Отдел слушает 5–10% звонков</td><td>ИИ слушает 100% и ставит оценки</td></tr>
+            <tr><td>Конвертер</td><td>Интерактив у студии</td><td>Тест или разбор за 1–2 дня</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="zh-strip"><span>Смысл</span>Трафик окупается у тех, кто знает свою систему до уровня звонков. И если в команде нет никого, кто вайбкодит, это первый человек, которого стоит найти.</p>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap two">
+    <div>
+      <h2>С чего начать в понедельник</h2>
+      <p class="lead">Со сцены советовали один шаг на свой уровень, без списка из двадцати пунктов, и не ждать идеальной версии. Отмечайте, что уже сделали: галочки сохранятся в вашем браузере.</p>
+      <div class="wall">
+        <p class="big">Не получилось раньше? Скорее всего, вы упёрлись в технологию.</p>
+        <p>То, что не выходило год назад, сегодня делается иначе: ИИ работает сам в сотни раз дольше, помнит в 256 раз больше и стоит в 280 раз дешевле. Стоит попробовать заново.</p>
+      </div>
+    </div>
+    <ul class="todo" id="todo">
+      <li><input type="checkbox" id="t1"><label for="t1"><b>Выберите одну нейросеть: ChatGPT или Claude.</b> Не распыляйтесь на все сразу: одна экосистема закрывает 90% задач, а научившись одной, вторую освоите легко.</label></li>
+      <li><input type="checkbox" id="t2"><label for="t2"><b>Попросите ИИ составить вам план обучения.</b> Готовый запрос со сцены:
+        <span class="prompt"><code id="pr">Ты знаешь про меня всё, составь мне персональную трёхмесячную траекторию обучения ИИ.</code><button class="copy" type="button" data-copy="pr">Скопировать</button></span></label></li>
+      <li><input type="checkbox" id="t3"><label for="t3"><b>Соберите своего ассистента за полчаса.</b> Нейросеть берёт у вас интервью, собирает «паспорт» вашей работы на одну страницу, и из него получается ассистент, который знает ваши задачи и цифры. <span class="src">Не вставляйте пароли, номера карт, паспортные данные и телефоны клиентов.</span></label></li>
+      <li><input type="checkbox" id="t4"><label for="t4"><b>Запишите свой лучший приём как скилл.</b> Это пошаговая инструкция для ИИ обычным текстом. Сотрудник её может забыть, ИИ выполняет каждый раз одинаково.</label></li>
+      <li><input type="checkbox" id="t5"><label for="t5"><b>Сложите документы своей зоны в одно место:</b> прайсы, регламенты, договорённости, записи встреч. Без этого ИИ отвечает наугад.</label></li>
+      <li><input type="checkbox" id="t6"><label for="t6"><b>Прежде чем отдавать процесс ИИ, опишите, как он шёл в последние три раза:</b> кто делает руками, кто ждёт результат, что сломается без него, как часто он бывает.</label></li>
+      <li><input type="checkbox" id="t7"><label for="t7"><b>Сделайте первую версию за вечер и покажите.</b> С ошибками, но сегодня. Скорость важнее совершенства.</label></li>
+      <li><input type="checkbox" id="t8"><label for="t8"><b>Попросите ChatGPT присылать главные новости ИИ по вашей сфере</b> раз в неделю по понедельникам.</label></li>
+      <li><input type="checkbox" id="t9"><label for="t9"><b>Для тех, кто хочет глубже:</b> проведите минимум 10 часов в Claude Code или Codex. На форуме это назвали самым ценным действием.</label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dark final">
+  <div class="wrap two mid">
+    <h2>Ваш ИИ или <span>ИИ конкурента?</span></h2>
+    <div>
+      <p style="font-size:19px;color:#fff">Нейросеть у всех одна и та же, по одной и той же подписке. Отличается только то, что компания успела накопить: карточки клиентов, скиллы, правила, выросшие из ошибок, и журнал решений.</p>
+      <p class="formula">«Подписку купит любой конкурент завтра утром. Два года ваших решений он не купит, их можно только накопить».</p>
+    </div>
+  </div>
+</section>
+
+<footer>По материалам форума «Искусственный интеллект: эффект и эффективность», Стамбул, 5 декабря 2026. Цифры взяты из выступлений, источники указаны там, где их назвали на сцене.</footer>
+
+<script>
+{
+  const pts=[{y:'2023',v:5,l:'5 минут'},{y:'начало 2025',v:60,l:'1 час'},{y:'конец 2025',v:300,l:'5 часов'},{y:'ноябрь 2026',v:1620,l:'27 часов'}];
+  const max=Math.max(...pts.map(p=>p.v));
+  document.getElementById('climb').innerHTML=pts.map(p=>`<div class="col"><b>${p.l}</b><i style="height:${Math.max(p.v/max*100,1)}%"></i></div>`).join('');
+  document.getElementById('yrs').innerHTML=pts.map(p=>`<div>${p.y}</div>`).join('');
+
+  const lv=[
+    {n:'Чат у каждого',d:'Каждый работает с ИИ сам по себе. Здесь большинство компаний.',ex:'Шесть человек, пять разных нейросетей, ноль общих правил. Сотрудник ушёл в отпуск, и его удачные приёмы ушли вместе с ним: они жили в его личном чате.',st:'Выберите одну нейросеть на всех'},
+    {n:'Общие скиллы',d:'Инструкции для ИИ, одни на всех. Как памятка новому сотруднику, только ИИ её не забывает и не ленится.',ex:'Лучший продавец записала свой приём ответа на заявку: ответить за 5 минут, назвать по имени, цену и срок взять из прайса, задать один вопрос, предложить созвон. Теперь так отвечает даже новичок на второй день работы.',st:'Запишите первый удачный приём как скилл'},
+    {n:'Общая память',d:'ИИ знает вашу компанию. Нейросеть как стажёр-отличник: прочитала весь интернет, а про вас не знает ничего и уверенно додумывает.',ex:'Дайте ей договоры, прайс, записи встреч, переписку, регламенты и решения. По ним она врёт реже и показывает, откуда взяла ответ. Цифры перед отправкой всё равно проверяем. Данные храните у себя: тогда нейросеть можно сменить.',st:'Заведите одно место для документов и записей встреч'},
+    {n:'Агенты решают сами',d:'Типовое решает система, вас зовут к исключениям. Агент повторяет только то, что записано: «смотрю по ситуации» ему не передать.',ex:'Доверие растёт, как к стажёру. Первую неделю агент смотрит, как решаете вы. Через месяц предлагает, а вы утверждаете. Через три месяца мелкое решает сам, а крупное несёт вам.',st:'Отдайте агенту одно дело целиком'},
+    {n:'Компания учится сама',d:'Каждая ошибка становится правилом. Правило на бумаге это просьба, правило в системе это турникет.',ex:'У одного из спикеров заявки с сайта четыре дня не доходили, теперь проверка идёт каждые 15 минут. У него уже 130 правил, и каждое выросло из ошибки. Это и есть ИИ-нативная компания.',st:'Начните журнал решений и ошибок'}
+  ];
+  const lad=document.getElementById('ladder'),box=document.getElementById('lvl');
+  lad.innerHTML=lv.map((x,i)=>`<button class="step" type="button" id="lv${i+1}" style="min-height:${56+i*26}px" aria-pressed="false" aria-label="Уровень ${i+1}: ${x.n}"><span>${i+1}</span><em>${x.n}</em></button>`).join('');
+  const show=i=>{
+    lad.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+    const x=lv[i];
+    box.innerHTML=`<div><h3>Уровень ${i+1}. ${x.n}</h3><p>${x.d}</p><p>${x.ex}</p></div><div class="do"><small>Шаг на понедельник</small><p>${x.st}</p></div>`;
+  };
+  lad.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show([...lad.children].indexOf(b));});
+  show(0);
+
+  const todo=document.getElementById('todo');
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem('forum-todo')||'{}')}catch(e){}
+  todo.querySelectorAll('input').forEach(c=>{c.checked=!!saved[c.id];c.closest('li').classList.toggle('done',c.checked);});
+  todo.addEventListener('change',e=>{
+    const c=e.target;if(c.type!=='checkbox')return;
+    c.closest('li').classList.toggle('done',c.checked);
+    saved[c.id]=c.checked;
+    try{localStorage.setItem('forum-todo',JSON.stringify(saved))}catch(err){}
+  });
+  document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.getElementById(b.dataset.copy).textContent;
+    const done=()=>{b.textContent='Скопировано';setTimeout(()=>b.textContent='Скопировать',1800)};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(()=>{b.textContent='Выделите и скопируйте'});
+  }));
+}
+</script>
+</body>
+</html>
